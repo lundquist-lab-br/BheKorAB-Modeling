@@ -1,0 +1,5 @@
+arm,n,canon,both_clefts,hooks_pct,four_hook,four_hook_usable,med_straight,med_tilt,med_clash,best_conf
+"v0 baseline (29r,80bp)",100,98,100,60.2,21,12,0.79,39.2,4,0.636
+"relaxed b1 (9r,60bp)",100,95,96,43.8,15,4,0.933,34.5,4,0.644
+"relaxed b2 (9r,60bp)",100,97,94,48.5,14,7,0.93,33.6,3,0.639
+"relaxed Chai (9r,60bp)",20,20,20,26.2,2,0,0.905,32.5,77,0.439

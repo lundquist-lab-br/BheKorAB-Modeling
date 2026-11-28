@@ -1,0 +1,6 @@
+arm,model,hooks,topology,clefts,constraints,straight,tilt_max,clash20,worst_A,plddt,confidence,clash_free_available
+v0_allwedge,40,3,DS1-DS2-DS1,2,29/29,0.877,38.1,0,2.08,57.7,0.618,8
+v1_noKorA,95,4,DS1-DS2-DS1,2,13/13,0.921,25.4,0,2.12,54.8,0.569,9
+v2_oneside,71,2,DS1-DS2-DS1,0,23/23,0.904,32.8,0,2.11,55.9,0.584,5
+v3_bothsides,90,3,DS1---DS1,0,24/29,0.882,66.5,0,2.09,57.5,0.616,9
+hex_100bp,15,3,DS1-DS2-DS1-DS2-DS1,3,44/46,0.176,67.7,2,1.7,60.7,0.591,0

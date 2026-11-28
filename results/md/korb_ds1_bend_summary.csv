@@ -1,0 +1,17 @@
+run,protomer,frac_hbond_broken,mean_bend_deg,max_bend_deg
+v3 KCl rep1,A,0.002,14.1,71.6
+v3 KCl rep1,B,0.02,14.7,51.6
+v4 KCl rep1,A,0.002,13.0,48.0
+v4 KCl rep1,B,0.003,14.8,46.9
+v4 KCl rep2,A,0.002,14.9,60.6
+v4 KCl rep2,B,0.008,15.9,77.2
+v4 KCl rep3,A,0.009,14.2,50.5
+v4 KCl rep3,B,0.017,19.9,64.6
+v3 KCl+Mg rep1,A,0.015,14.5,54.9
+v3 KCl+Mg rep1,B,0.006,16.4,58.6
+v4 KCl+Mg rep1,A,0.942,132.0,156.4
+v4 KCl+Mg rep1,B,0.018,14.1,61.5
+v4 KCl+Mg rep2,A,0.0,42.7,75.4
+v4 KCl+Mg rep2,B,0.0,16.2,66.9
+v4 KCl+Mg rep3,A,0.017,15.4,68.3
+v4 KCl+Mg rep3,B,0.003,15.9,65.0

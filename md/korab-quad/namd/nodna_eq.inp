@@ -1,0 +1,107 @@
+# =========================================================================
+# KorA2:KorB2 DS2-joined complex, NO DNA  -  stage 1: minimisation +
+# graded restraint release, replica 1
+#
+# Solute: Boltz-2 model 200 of KorAx2_KorBx2_no_DNA, the most confident
+#   DS2-joined KorA2:KorB2 complex in that 500-model ensemble
+#   (confidence 0.777), in which one intact KorA dimer grips both KorB
+#   protomers and the two DBDs point to opposite sides (hook-axis 157 deg).
+#
+#   This is the DNA-free control for ../../korab_arriving/rep1.  The four
+#   protein chains are the SAME coordinates at the SAME internal geometry
+#   as in the composite, so the two trajectories differ only by the
+#   presence of the kor box duplex.
+#
+#   Protonation: KorB His39 and His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#   Cubic cell 113.30 A (the solvate box, built 3% oversize for NPT
+#   contraction around a 110 A target), 150 mM KCl, 138,142 atoms,
+#   net charge 0, 303.15 K.
+#   NO colvars: the cell is cubic, so no orientational restraint is needed.
+#   NO extraBonds: there is no DNA to fray.
+# =========================================================================
+
+structure               korab_nodna.psf
+coordinates             korab_nodna.pdb
+temperature             303.15
+seed                    251120263
+
+cellBasisVector1      113.300   0.000   0.000
+cellBasisVector2        0.000 113.300   0.000
+cellBasisVector3        0.000   0.000 113.300
+cellOrigin              0.000   0.000   0.000
+
+outputName              nodna_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            120
+PMEGridSizeY            120
+PMEGridSizeZ            120
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 restraints_graded.ref
+conskfile               restraints_graded.ref
+
+# --- 1.1 minimisation at full restraint -----------------------------------
+constraintScaling       1.0
+minimize                20000
+
+# --- 1.2 0.5 ns NPT, k = 1.0 ----------------------------------------------
+run                     250000
+
+# --- 1.3 1 ns NPT, k = 0.5 ------------------------------------------------
+constraintScaling       0.5
+run                     500000
+
+# --- 1.4 1 ns NPT, k = 0.25 -----------------------------------------------
+constraintScaling       0.25
+run                     500000
+
+# --- 1.5 1 ns NPT, k = 0.1 ------------------------------------------------
+constraintScaling       0.1
+run                     500000
+
+# --- 1.6 0.5 ns NPT, unrestrained -----------------------------------------
+constraintScaling       0.0
+run                     250000

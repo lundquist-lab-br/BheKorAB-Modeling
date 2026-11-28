@@ -1,0 +1,115 @@
+# =========================================================================
+# DS1-joined KorA2:KorB2 complex, NO DNA  -  stage 1: minimisation + graded restraint release, replica 1
+#
+# Solute: Boltz-2 model 335 of KorAx2_KorBx2_no_DNA.  A DS1-joined
+#   KorA2:KorB2 complex: 58 KorB-KorB contacts across DS1, ZERO across DS2,
+#   one intact KorA dimer gripping both KorB protomers (200 contacts to the
+#   weaker-held one), and the two DBDs pointing the SAME way (hook-axis
+#   54.3 deg, near the DS1 ensemble median of 58.6, against 157.2 deg for
+#   the DS2 donor model 200).  ipTM 0.792, confidence 0.750.
+#
+#   Donor filtered on TWO criteria before ranking: the oligomerisation
+#   helix must not start buckled, and the complex must place cleanly on the
+#   duplex so one donor can serve both DS1 systems.  The buckle at residues
+#   20-25 is effectively irreversible once formed, and only 2 of the 500
+#   ensemble models have both KorB chains pre-buckled; an earlier pass
+#   picked one of them (model 85).  Model 335 is intact: O20-N24 2.95/2.94 A
+#   and O21-N25 3.17/3.13 A, verified again after solvation, with no i,i+4
+#   hydrogen bond in residues 2-32 open beyond 3.5 A.  See buckle_scan.csv.
+#
+#   This is the DNA-free DS1 partner of ../../korab_nodna/rep1.  The two
+#   differ only in which KorB surface joins the protomers, so together
+#   they ask which join is the stable solution-state dimer.
+#
+#   Protonation: KorB His39 and His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#   Cubic cell 118.44 A (the solvate box, 3% oversize around a 115 A target),
+#   150 mM KCl, 158,565 atoms, net charge 0, 303.15 K.
+#   NO colvars: the cell is cubic, so no orientational restraint is needed.
+#   NO extraBonds: there is no DNA to fray.
+# =========================================================================
+
+structure               korab_ds1_nodna.psf
+coordinates             korab_ds1_nodna.pdb
+temperature             303.15
+seed                    251120265
+
+cellBasisVector1      118.440   0.000   0.000
+cellBasisVector2        0.000 118.440   0.000
+cellBasisVector3        0.000   0.000 118.440
+cellOrigin              0.000   0.000   0.000
+
+outputName              korab_ds1_nodna_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            125
+PMEGridSizeY            125
+PMEGridSizeZ            125
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 restraints_graded.ref
+conskfile               restraints_graded.ref
+
+# --- 1.1 minimisation at full restraint -----------------------------------
+constraintScaling       1.0
+minimize                20000
+
+# --- 1.2 0.5 ns NPT, k = 1.0 ----------------------------------------------
+run                     250000
+
+# --- 1.3 1 ns NPT, k = 0.5 ------------------------------------------------
+constraintScaling       0.5
+run                     500000
+
+# --- 1.4 1 ns NPT, k = 0.25 -----------------------------------------------
+constraintScaling       0.25
+run                     500000
+
+# --- 1.5 1 ns NPT, k = 0.1 ------------------------------------------------
+constraintScaling       0.1
+run                     500000
+
+# --- 1.6 0.5 ns NPT, unrestrained -----------------------------------------
+constraintScaling       0.0
+run                     250000

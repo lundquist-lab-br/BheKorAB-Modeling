@@ -1,0 +1,125 @@
+# =========================================================================
+# "Arriving state" composite  -  stage 1: minimisation + graded restraint
+# release, replica 1
+#
+# Solute: 2 x BheKorB + 2 x BheKorA + the 20 bp kor box consensus duplex
+#   (ATTAAAATTATAATAATGAT / ATCATTATTATAATTTTAAT).
+#
+#   The coordinates are a composite of two Boltz-2 predictions:
+#     chains A,B (KorB) and C,D (KorA) from model 200 of KorAx2_KorBx2_no_DNA,
+#       the most confident DS2-joined KorA2:KorB2 complex with the KorA dimer
+#       gripping both KorB protomers (confidence 0.777, hook-axis 157.2 deg);
+#     chains E,F (DNA) from model 225 of KorAx2_DNA_Seubert-20bp
+#       (confidence 0.873, ipTM 0.961, 10 major-groove contacts, no clashes).
+#   The two KorA dimers were superposed over 194 CA atoms (RMSD 4.60 A) and
+#   the DNA transferred, so the KorB protomers start 17.3 A away from the
+#   duplex with zero contacts.  This is the proposed arriving state: the
+#   KorA dimer reads the major groove while the KorB DBDs are still swapped
+#   and held by KorA rather than by DNA.  The run asks whether the complex
+#   rotates and delivers the AT-hooks to the minor groove.
+#
+#   Protonation: KorB His39 and His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#   Cubic cell 128.75 A, 150 mM KCl, 204,089 atoms, net charge 0.
+#   303.15 K, matching every other system in this project.
+#   NO colvars: the cell is cubic, so no orientational restraint is needed.
+#
+#   The 4.60 A RMSD between the two KorA dimers means the transplanted dimer
+#   starts with its reading-face side chains pressed into the DNA: two heavy
+#   atom pairs below 1.5 A (Arg27 of PROC and PROD).  Side chains carry only
+#   k = 0.2 kcal/mol/A^2 in the graded reference, so the restrained
+#   minimisation below relieves these without moving the backbone.
+#
+#   extraBonds restrain the two TERMINAL base pairs only (terminal_bp.txt);
+#   bp2..bp19 are free.  The unrestrained KorA+DNA run frayed from bp1 into
+#   bp2 in all three replicas within 23 ns, and the duplex here IS the
+#   binding site, so the termini are held in both stages.
+# =========================================================================
+
+structure               korab_arriving.psf
+coordinates             korab_arriving.pdb
+temperature             303.15
+seed                    251120261
+
+cellBasisVector1      128.750   0.000   0.000
+cellBasisVector2        0.000 128.750   0.000
+cellBasisVector3        0.000   0.000 128.750
+cellOrigin              0.000   0.000   0.000
+
+outputName              arriving_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            135
+PMEGridSizeY            135
+PMEGridSizeZ            135
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+extraBonds              on
+extraBondsFile          ../terminal_bp.txt
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 restraints_graded.ref
+conskfile               restraints_graded.ref
+
+# --- 1.1 minimisation at full restraint -----------------------------------
+constraintScaling       1.0
+minimize                20000
+
+# --- 1.2 0.5 ns NPT, k = 1.0 ----------------------------------------------
+run                     250000
+
+# --- 1.3 1 ns NPT, k = 0.5 ------------------------------------------------
+constraintScaling       0.5
+run                     500000
+
+# --- 1.4 1 ns NPT, k = 0.25 -----------------------------------------------
+constraintScaling       0.25
+run                     500000
+
+# --- 1.5 1 ns NPT, k = 0.1 ------------------------------------------------
+constraintScaling       0.1
+run                     500000
+
+# --- 1.6 0.5 ns NPT, unrestrained -----------------------------------------
+constraintScaling       0.0
+run                     250000

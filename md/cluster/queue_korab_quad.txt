@@ -1,0 +1,36 @@
+# NAMD task queue - the KorAB arriving-state set, four replicas on one node.
+# Format:  <est_hours>  <wait_file|->  <dir>  <inputs(+ = sequential on one GPU)>
+#
+# A 2x2 design: the KorB-KorB join (DS2 or DS1) crossed with the presence of
+# the 20 bp kor box.  Every system uses two KorB and two KorA chains with the
+# same protonation, the same cubic-box recipe and 150 mM KCl, so only the two
+# declared variables differ.  Both donors start with the KorB oligomerisation
+# helix UNBUCKLED (O20-N24 and O21-N25 intact), checked after solvation, so
+# neither arm is pre-committed to the buckled branch.
+#
+#   korab_arriving/rep1    DS2-joined + DNA, 204,089 atoms.  The arriving
+#       state: Boltz-2 model 200 placed on the duplex through its KorA dimer
+#       alone, both KorB DBDs starting 17.3 A off the DNA with no contact.
+#       DBDs already swapped (hook-axis 157 deg).  Expect ~45 ns/day.
+#
+#   korab_nodna/rep1       DS2-joined, no DNA, 138,142 atoms.  Same four
+#       chains, same internal geometry, duplex removed.  Expect ~65 ns/day.
+#
+#   korab_ds1_dna/rep1     DS1-joined + DNA, 204,200 atoms.  Boltz-2 model
+#       335 placed on the SAME duplex donor by the SAME superposition, so it
+#       differs from korab_arriving only in the join.  DBDs NOT swapped
+#       (hook-axis 54.3 deg), starting 10.9 and 11.3 A off the DNA.
+#       Expect ~45 ns/day.
+#
+#   korab_ds1_nodna/rep1   DS1-joined, no DNA, 158,565 atoms.  Expect
+#       ~57 ns/day.
+#
+# Each task is minimisation + 3.5 ns of graded restraint release, then a
+# production run whose step count (500 ns) is deliberately unreachable.  The
+# 24 h wall clock stops all four, so no GPU idles waiting for the others.
+# est_hours 1 lets all four start at once; restart files every 100 ps make
+# the runs continuable.
+1  -  korab_arriving/rep1    arriving_eq.inp+arriving_prod.inp
+1  -  korab_nodna/rep1       nodna_eq.inp+nodna_prod.inp
+1  -  korab_ds1_dna/rep1     korab_ds1_dna_eq.inp+korab_ds1_dna_prod.inp
+1  -  korab_ds1_nodna/rep1   korab_ds1_nodna_eq.inp+korab_ds1_nodna_prod.inp

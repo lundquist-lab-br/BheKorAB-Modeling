@@ -1,0 +1,4 @@
+replica,n_frames,window_ns,oo_mean,oo_min,oo_max,K_bridging_both_Asp60_3.5A,K_within_5A_of_site
+rep1,137,10.0-23.6,4.05,3.31,4.69,0.0,0.0
+rep2,133,10.0-23.2,3.9,3.35,4.77,0.0,0.0
+rep3,134,10.0-23.3,3.83,3.15,4.92,0.0,0.0746

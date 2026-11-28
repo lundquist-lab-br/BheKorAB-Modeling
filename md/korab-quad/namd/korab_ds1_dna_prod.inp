@@ -1,0 +1,102 @@
+# =========================================================================
+# DS1-joined KorA2:KorB2 on the 20-bp kor box  -  stage 2: production, replica 1
+#
+# Solute: a composite.  The KorA2:KorB2 complex is Boltz-2 model 335 of
+#   KorAx2_KorBx2_no_DNA, DS1-joined (58 KorB-KorB contacts across DS1,
+#   ZERO across DS2), its KorA dimer gripping both KorB protomers, its two
+#   DBDs pointing the SAME way (hook-axis 54.3 deg).  That KorA dimer was
+#   superposed on the KorA dimer of model 225 of KorAx2_DNA_Seubert-20bp,
+#   the same duplex donor as the DS2 arriving state, and the DNA carried
+#   across.  Fit: 194 CA, RMSD 5.60 A.
+#
+#   Donor filtered on TWO criteria before ranking: the oligomerisation helix
+#   must not start buckled (O20-N24 2.95/2.94 A and O21-N25 3.17/3.13 A here,
+#   verified after solvation), and the complex must place cleanly on the
+#   duplex.  See buckle_scan.csv and ds1_donor_screen.csv.
+#
+#   This is the DS1 comparator for ../../korab_arriving/rep1.  Both were
+#   built the same way, so they differ only in the KorB-KorB join.  Both
+#   KorB protomers start 10.9 and 11.3 A off the duplex with no contact
+#   (17.3 A for the DS2 complex).  The question: can a complex whose DBDs
+#   are NOT swapped deliver its AT-hooks, or is DS2 specifically required?
+#
+#   Known strain: five KorA heavy atoms under 2.0 A of DNA, all Arg27 side
+#   chain against phosphate on both chains, no backbone-backbone overlap.
+#   Side chains carry k = 0.2 kcal/mol/A^2 against 1.0 for backbone, so the
+#   restrained minimisation clears them without moving the backbone.
+#
+#   Protonation: KorB His39 and His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#   Cubic cell 128.75 A (the solvate box, 3% oversize around a 125 A target),
+#   150 mM KCl, 204,200 atoms, net charge 0, 303.15 K.
+#   NO colvars: the cell is cubic, so no orientational restraint is needed.
+#   extraBonds restrain the two TERMINAL base pairs only (terminal_bp.txt);
+#   bp2..bp19 are free.
+#
+#   STEP COUNT IS DELIBERATELY UNREACHABLE (500 ns).  All four replicas of
+#   this set share one 24 h allocation, and a run that stopped at a fixed
+#   length would leave its GPU idle for the remainder.  The job wall clock
+#   ends the run instead; restart files are written every 100 ps, so at
+#   most 100 ps is lost and the run is continuable.
+# =========================================================================
+
+structure               korab_ds1_dna.psf
+coordinates             korab_ds1_dna.pdb
+binCoordinates          korab_ds1_dna_eq.restart.coor
+extendedSystem          korab_ds1_dna_eq.restart.xsc
+
+temperature             303.15
+seed                    251120268
+
+outputName              korab_ds1_dna_prod
+restartfreq             50000
+dcdfreq                 50000
+xstFreq                 50000
+outputEnergies          5000
+outputPressure          5000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            135
+PMEGridSizeY            135
+PMEGridSizeZ            135
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+extraBonds              on
+extraBondsFile          ../terminal_bp.txt
+
+constraints             off
+
+run                     250000000 ;# 500 ns - not meant to finish; the 24 h wall clock stops it

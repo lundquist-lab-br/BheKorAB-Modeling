@@ -1,0 +1,278 @@
+# KorB6 + KorA6 on 100 bp: three native trw island operators with genomic flanks
+# layout [L10 BOX]x3 + R10, parts taken from BX897699.1:1812137-1812176
+# L10=ATATTTTATA  BOX=ATCAAAATTGAAATAATGAT  R10=AAAAAAGTGT
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: F
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: G
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: H
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: I
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: J
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: K
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: L
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: M
+      sequence: ATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGT
+  - dna:
+      id: N
+      sequence: ACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATAT
+constraints:
+  - contact:
+      token1: [A, 17]
+      token2: [B, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 6]
+      token2: [B, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 13]
+      token2: [B, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 10]
+      token2: [B, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 17]
+      token2: [D, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 6]
+      token2: [D, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 13]
+      token2: [D, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 10]
+      token2: [D, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [E, 17]
+      token2: [F, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [E, 6]
+      token2: [F, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [E, 13]
+      token2: [F, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [E, 10]
+      token2: [F, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 32]
+      token2: [C, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 39]
+      token2: [C, 28]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 28]
+      token2: [C, 39]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 35]
+      token2: [C, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 32]
+      token2: [C, 35]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 32]
+      token2: [E, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 39]
+      token2: [E, 28]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 28]
+      token2: [E, 39]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 35]
+      token2: [E, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 32]
+      token2: [E, 35]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [G, 46]
+      token2: [A, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [H, 46]
+      token2: [B, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [G, 39]
+      token2: [A, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [H, 39]
+      token2: [B, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [G, 6]
+      token2: [A, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [H, 6]
+      token2: [B, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [I, 46]
+      token2: [C, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [J, 46]
+      token2: [D, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [I, 39]
+      token2: [C, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [J, 39]
+      token2: [D, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [I, 6]
+      token2: [C, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [J, 6]
+      token2: [D, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [K, 46]
+      token2: [E, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [L, 46]
+      token2: [F, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [K, 39]
+      token2: [E, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [L, 39]
+      token2: [F, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [K, 6]
+      token2: [E, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [L, 6]
+      token2: [F, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [G, 69]
+      token2: [H, 81]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [G, 81]
+      token2: [H, 69]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [I, 69]
+      token2: [J, 81]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [I, 81]
+      token2: [J, 69]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [K, 69]
+      token2: [L, 81]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [K, 81]
+      token2: [L, 69]
+      max_distance: 5.0
+      force: true

@@ -1,0 +1,22 @@
+model,n_clashes,worst_A,motif,backbone,peripheral,verdict
+49,1,1.94,0,1,0,backbone clash
+31,2,1.51,0,1,1,backbone clash
+34,2,1.86,0,1,1,backbone clash
+16,3,1.37,0,2,1,backbone clash
+44,3,1.94,0,1,2,backbone clash
+67,4,1.38,0,2,2,backbone clash
+1,6,1.02,0,4,2,backbone clash
+97,6,1.34,0,6,0,backbone clash
+46,7,1.4,0,2,5,backbone clash
+56,0,,0,0,0,clash-free
+85,1,1.69,0,0,1,rescuable
+35,2,1.82,0,0,2,rescuable
+98,2,1.95,0,0,2,rescuable
+27,3,1.7,0,0,3,rescuable
+65,4,1.52,0,0,4,rescuable
+84,4,1.24,0,0,4,rescuable
+0,5,1.09,0,0,5,rescuable
+11,5,1.9,0,0,5,rescuable
+30,6,1.7,0,0,6,rescuable
+39,7,1.36,0,0,7,rescuable
+15,9,0.82,0,0,9,rescuable

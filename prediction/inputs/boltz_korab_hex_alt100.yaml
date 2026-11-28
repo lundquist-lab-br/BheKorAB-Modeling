@@ -1,0 +1,99 @@
+# KorB6 + KorA4 hexamer on 100 bp: DS2-DS1-DS2-DS1-DS2 alternation enforced
+# rod order A-B-C-D-E-F (positions 0-5); A and F are the new terminal protomers
+# B-C-D-E are the former tetramer chains A-B-C-D
+# 2 KorA dimers, G-H spanning positions 0 and 3, I-J spanning 2 and 5
+# 11 restraints, max_distance 6.0, force true; DNA unrestrained
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: F
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: G
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: H
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: I
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: J
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: M
+      sequence: ATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGT
+  - dna:
+      id: N
+      sequence: ACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATAT
+constraints:
+  - contact:
+      token1: [A, 43]
+      token2: [B, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [B, 17]
+      token2: [C, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 43]
+      token2: [D, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 17]
+      token2: [E, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 43]
+      token2: [F, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 46]
+      token2: [A, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [H, 46]
+      token2: [D, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [I, 46]
+      token2: [C, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [J, 46]
+      token2: [F, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 69]
+      token2: [H, 81]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [I, 69]
+      token2: [J, 81]
+      max_distance: 6.0
+      force: true

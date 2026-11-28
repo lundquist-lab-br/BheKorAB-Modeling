@@ -1,0 +1,90 @@
+# =========================================================================
+# KorB CIS (non-straddling) tetramer + 40 bp DNA, K+/150 mM KCl, His39 = HSD
+# Stage 1: minimisation + graded restraint release (3 ns total)
+#
+# Rebuilt 12 Nov 2026 with His39 = HSD after PROPKA on 10 equilibrated frames
+# of the previous run gave pKa 6.62 +/- 0.38 (0/40 chain-frames above pH 7.4).
+# Solute coordinates are the last frame of that run (step2_kcl_prod.restart.coor),
+# so the solute is already equilibrated and only the new ion atmosphere and box
+# density have to relax.
+#
+# Solvation box 179.244 x 90.046 x 70.306 A is ~3.3% oversized; NPT contracts it
+# to ~173.6 x 87.2 x 68.1 A, the cell of the previous production run.
+# No extraBonds, no Mg2+.
+# =========================================================================
+
+structure               korb_cis.psf
+coordinates             korb_cis.pdb
+
+set temp                303.15
+temperature             $temp
+
+cellBasisVector1        179.244   0.0     0.0
+cellBasisVector2          0.0    90.046   0.0
+cellBasisVector3          0.0     0.0    70.306
+cellOrigin                0.0     0.0     0.0
+
+outputName              cis_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+paraTypeCharmm          on
+parameters              ../toppar/par_all36m_prot.prm
+parameters              ../toppar/par_all36_na.prm
+parameters              ../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            200
+PMEGridSizeY            100
+PMEGridSizeZ            80
+wrapAll                 on
+
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 restraints_heavy.ref
+conskfile               restraints_heavy.ref
+
+# --- 1.1 minimisation (solute held) --------------------------------------
+constraintScaling       1.0
+minimize                20000
+
+# --- 1.2 500 ps NPT, k = 1.0: box contracts to correct density ------------
+run                     250000
+
+# --- 1.3 2 ns NPT, k = 0.5: ion atmosphere equilibrates -------------------
+constraintScaling       0.5
+run                     1000000
+
+# --- 1.4 500 ps NPT, k = 0.1: graded release ------------------------------
+constraintScaling       0.1
+run                     250000

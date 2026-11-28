@@ -1,0 +1,19 @@
+architecture,replica,interface,n_frames,pairs_above_90,bsa_mean,bsa_sd,n_sasa_frames
+same-face,cis_rep1,DS2 A-B,300,9,928.7,116.3,30
+same-face,cis_rep1,DS1 B-C,300,23,657.3,35.5,30
+same-face,cis_rep1,DS2 C-D,300,21,966.2,71.5,30
+same-face,cis_rep2,DS2 A-B,300,17,1054.5,98.0,30
+same-face,cis_rep2,DS1 B-C,300,22,670.6,32.8,30
+same-face,cis_rep2,DS2 C-D,300,12,1004.9,90.4,30
+same-face,cis_rep3,DS2 A-B,300,13,843.5,61.4,30
+same-face,cis_rep3,DS1 B-C,300,17,648.3,38.0,30
+same-face,cis_rep3,DS2 C-D,300,10,929.7,72.8,30
+alternating-face,str_rep1,DS2 A-B,300,24,957.7,135.6,30
+alternating-face,str_rep1,DS1 B-C,300,14,644.5,46.2,30
+alternating-face,str_rep1,DS2 C-D,300,16,920.5,82.5,30
+alternating-face,str_rep2,DS2 A-B,300,26,954.7,147.7,30
+alternating-face,str_rep2,DS1 B-C,300,20,642.6,38.0,30
+alternating-face,str_rep2,DS2 C-D,300,17,812.7,41.0,30
+alternating-face,str_rep3,DS2 A-B,300,20,975.9,59.2,30
+alternating-face,str_rep3,DS1 B-C,300,21,670.9,31.5,30
+alternating-face,str_rep3,DS2 C-D,300,27,830.0,161.2,30

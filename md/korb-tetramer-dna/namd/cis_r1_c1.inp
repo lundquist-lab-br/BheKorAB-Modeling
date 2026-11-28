@@ -1,0 +1,60 @@
+# KorB cis tetramer+DNA K+/150 mM KCl His39=HSD replica 1, chunk 1 (37 ns) -- 1 V100 GPU
+# fresh Maxwell-Boltzmann velocities, seed 314159265, from cis_eq
+structure               korb_cis.psf
+coordinates             korb_cis.pdb
+
+set temp                303.15
+
+binCoordinates          ../cis_eq.restart.coor
+extendedSystem          ../cis_eq.restart.xsc
+temperature             $temp
+seed                    314159265
+firsttimestep           0
+
+outputName              cis_r1_c1
+restartfreq             50000
+dcdfreq                 50000
+xstFreq                 50000
+outputEnergies          5000
+outputPressure          5000
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            200
+PMEGridSizeY            100
+PMEGridSizeZ            80
+wrapAll                 on
+
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             off
+
+run                     18500000 ;# 37 ns at 2 fs

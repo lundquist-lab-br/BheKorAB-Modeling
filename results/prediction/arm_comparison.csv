@@ -1,0 +1,6 @@
+arm,restraints,n,best_conf,median_conf,any_hook_pct,hooks_engaged_pct,median_hooks,max_hooks,all_hooks_n,median_straight,median_tilt,median_clash,constraints
+v0_allwedge,wedge on all 4 KorA,100,0.636,0.587,86.0,60.2,3,4,21,0.79,39.2,4,29.0
+v1_noKorA,no KorA restraints,100,0.574,0.552,96.0,67.2,3,4,27,0.92,41.3,4,13.0
+v2_oneside,wedge on 2 of 4 KorA,100,0.606,0.573,98.0,65.8,3,4,17,0.891,36.9,4,23.0
+v3_bothsides,wedge 2 + far-face 2,100,0.62,0.597,99.0,73.0,3,4,24,0.896,57.4,4,22.0
+hex_100bp,"hexamer, 100 bp",50,0.603,0.569,98.0,53.7,3,6,3,0.099,78.0,8,46.0

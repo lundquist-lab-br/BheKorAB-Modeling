@@ -1,0 +1,73 @@
+# =========================================================================
+# KorA dimer on the 20-bp kor box  -  stage 2: production, replica 1
+#
+# Solute: AlphaFold 3 model_0, 2 x BheKorA + kor box consensus duplex
+#   (ATTAAAATTATAATAATGAT / ATCATTATTATAATTTTAAT).  His69 -> HSE.
+# Cubic cell 117.42 A, 150 mM KCl, 154,918 atoms, net charge 0.
+# 303.15 K, matching the tetramer+DNA systems of this project.
+# NO colvars: the cell is cubic, so no orientational restraint is needed.
+# =========================================================================
+#
+# One build, one equilibration; the three replicas differ ONLY in the
+# velocity seed (the tetramer convention, not the DS1-dimer convention).
+# Replica 1 seed 161803398.
+# =========================================================================
+
+structure               ../kora_dna.psf
+coordinates             ../kora_dna.pdb
+binCoordinates          ../kora_eq.restart.coor
+extendedSystem          ../kora_eq.restart.xsc
+
+temperature             303.15
+seed                    161803398
+
+outputName              kora_prod
+restartfreq             50000
+dcdfreq                 50000
+xstFreq                 50000
+outputEnergies          5000
+outputPressure          5000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            120
+PMEGridSizeY            120
+PMEGridSizeZ            120
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             off
+
+run                     75000000 ;# 150 ns

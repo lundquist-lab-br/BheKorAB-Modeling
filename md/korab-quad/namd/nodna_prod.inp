@@ -1,0 +1,85 @@
+# =========================================================================
+# KorA2:KorB2 DS2-joined complex, NO DNA  -  stage 2: production, replica 1
+#
+# Solute: Boltz-2 model 200 of KorAx2_KorBx2_no_DNA, the most confident
+#   DS2-joined KorA2:KorB2 complex in that 500-model ensemble
+#   (confidence 0.777), in which one intact KorA dimer grips both KorB
+#   protomers and the two DBDs point to opposite sides (hook-axis 157 deg).
+#
+#   This is the DNA-free control for ../../korab_arriving/rep1.  The four
+#   protein chains are the SAME coordinates at the SAME internal geometry
+#   as in the composite, so the two trajectories differ only by the
+#   presence of the kor box duplex.
+#
+#   Protonation: KorB His39 and His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#   Cubic cell 113.30 A (the solvate box, built 3% oversize for NPT
+#   contraction around a 110 A target), 150 mM KCl, 138,142 atoms,
+#   net charge 0, 303.15 K.
+#   NO colvars: the cell is cubic, so no orientational restraint is needed.
+#   NO extraBonds: there is no DNA to fray.
+#
+#   STEP COUNT IS DELIBERATELY UNREACHABLE (500 ns).  Both replicas of
+#   this pair share one 24 h allocation, and a run that stopped at a
+#   fixed length would leave its GPU idle for the remainder.  The job
+#   wall clock ends the run instead; restart files are written every
+#   100 ps, so at most 100 ps is lost and the run is continuable.
+# =========================================================================
+
+structure               korab_nodna.psf
+coordinates             korab_nodna.pdb
+binCoordinates          nodna_eq.restart.coor
+extendedSystem          nodna_eq.restart.xsc
+
+temperature             303.15
+seed                    251120264
+
+outputName              nodna_prod
+restartfreq             50000
+dcdfreq                 50000
+xstFreq                 50000
+outputEnergies          5000
+outputPressure          5000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            120
+PMEGridSizeY            120
+PMEGridSizeZ            120
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             off
+
+run                     250000000 ;# 500 ns - not meant to finish; the 24 h wall clock stops it

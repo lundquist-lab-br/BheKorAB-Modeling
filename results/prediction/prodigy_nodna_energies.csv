@@ -1,0 +1,5 @@
+system,interface,truncation,contacts,dG_kcal,Kd_M
+KorAx2_KorBx2_no_DNA model 275,KorA-KorA dimer,full length,75,-10.8,1.1e-08
+KorAx2_KorBx2_no_DNA model 275,KorA-KorB,full length,64,-9.4,1.3e-07
+KorAx2_KorBx2_no_DNA model 275,KorB-KorB DS1,full length,38,-7.0,7.1e-06
+KorAx2_KorBx2_no_DNA model 275,KorB-KorB DS1,residues 1-49,38,-5.6,8.3e-05

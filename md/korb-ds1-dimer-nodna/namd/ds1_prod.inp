@@ -1,0 +1,62 @@
+# =========================================================================
+# KorB DS1 dimer, DNA-free - stage 2: production
+# Condition kcl50, replica 1; 30 ns, first 10 ns discarded in analysis.
+#
+# Fresh Maxwell-Boltzmann velocities with a per-replica seed, on top of an
+# independent initial ion placement (autoionize seed 1007).  Two sources
+# of independence per replica, which is the point of the design.
+# =========================================================================
+structure               korb_ds1.psf
+coordinates             korb_ds1.pdb
+binCoordinates          ds1_eq.restart.coor
+extendedSystem          ds1_eq.restart.xsc
+
+set temp                298.15
+seed                    314159265
+temperature             $temp
+
+outputName              ds1_prod
+restartfreq             50000
+dcdfreq                 50000
+xstFreq                 50000
+outputEnergies          5000
+outputPressure          5000
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            112
+PMEGridSizeY             88
+PMEGridSizeZ             60
+wrapAll                 on
+
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             off
+run                     15000000 ;# 30 ns at 2 fs

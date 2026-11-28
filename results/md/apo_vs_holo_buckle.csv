@@ -1,0 +1,9 @@
+run,chain,ds1_edge_mean_A,ds1_edge_max_A,ds1_edge_frames_broken,bend_mean_deg,bend_max_deg,other_break_sites
++DNA,A,5.23,7.4,35,38.8,71.0,O18-N22:7;O19-N23:3
++DNA,B,3.44,5.49,1,13.4,31.2,O2-N6:22;O10-N14:1;O19-N23:1
++DNA,C,3.45,5.31,2,17.2,45.8,none
++DNA,D,3.34,4.49,0,13.0,24.5,none
+-DNA,A,3.29,4.24,0,12.0,24.6,none
+-DNA,B,3.17,3.96,0,10.9,26.8,none
+-DNA,C,3.27,4.05,0,21.4,43.8,none
+-DNA,D,3.18,4.05,0,20.5,58.9,O4-N8:1;O7-N11:12;O8-N12:12;O19-N23:3

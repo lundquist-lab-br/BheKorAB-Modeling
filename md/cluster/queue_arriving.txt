@@ -1,0 +1,10 @@
+# NAMD task queue - "arriving state" composite (2 KorB + 2 KorA + 20 bp kor box).
+# Format:  <est_hours>  <wait_file|->  <dir>  <inputs(+ = sequential on one GPU)>
+#
+# 204,089 atoms.  The KorA+DNA system (103,742 atoms) ran at 89 ns/day on one
+# V100, and the project's rate note gives ~65 ns/day at 146k atoms, so this
+# system should land near 45 ns/day.  Equilibration is 20,000 minimisation
+# steps plus 3.5 ns of graded restraint release (~2 h); production is 50 ns
+# (~27 h).  est_hours 30 guards the pair so a worker will not start them
+# without room to finish.
+30  -  korab_arriving/rep1  arriving_eq.inp+arriving_prod.inp

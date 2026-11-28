@@ -1,0 +1,102 @@
+# =========================================================================
+# KorB STRADDLING tetramer + 40 bp DNA, K+-neutralised / ~150 mM KCl
+# Stage 1: minimisation + graded restraint release (4 ns total)
+#
+# Solute is a fresh predicted model (Boltz 022_result_model_345), NOT an
+# equilibrated structure, so unlike kcl_150mM/step1_kcl_eq.inp this stage has
+# to relax the solute itself. Restraints are graded in the B column:
+#   backbone (protein N CA C O, DNA sugar-phosphate)  k-scale 1.0
+#   all other solute heavy atoms                      k-scale 0.2
+# The weak sidechain term lets the RGR arginines relieve the 12 sub-2.0 A
+# model clashes against phosphate while the fold and duplex are held.
+#
+# Box 168.5 x 83.5 x 80.5 A is deliberately ~3% over-sized: solvate leaves a
+# depleted shell, and NPT contracts this to ~163 x 81 x 78 A, i.e. the same
+# 1.03e6 A^3 and the same density as the kcl_150mM system.
+#
+# No extraBonds, no Mg2+.
+# =========================================================================
+
+structure               korb_straddle.psf
+coordinates             korb_straddle.pdb
+
+set temp                303.15
+temperature             $temp
+
+cellBasisVector1        168.5   0.0    0.0
+cellBasisVector2          0.0  83.5    0.0
+cellBasisVector3          0.0   0.0   80.5
+cellOrigin                0.0   0.0    0.0
+
+outputName              straddle_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+paraTypeCharmm          on
+parameters              ../toppar/par_all36m_prot.prm
+parameters              ../toppar/par_all36_na.prm
+parameters              ../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            192
+PMEGridSizeY             96
+PMEGridSizeZ             90
+wrapAll                 on
+
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 restraints_graded.ref
+conskfile               restraints_graded.ref
+
+# --- 1.1 minimisation: water/ion packing + model clash relief -------------
+constraintScaling       1.0
+minimize                20000
+
+# --- 1.2 500 ps NPT, k = 1.0: box contracts to correct density ------------
+run                     250000
+
+# --- 1.3 1 ns NPT, k = 0.5 ------------------------------------------------
+constraintScaling       0.5
+run                     500000
+
+# --- 1.4 1 ns NPT, k = 0.25 -----------------------------------------------
+constraintScaling       0.25
+run                     500000
+
+# --- 1.5 1 ns NPT, k = 0.1 ------------------------------------------------
+constraintScaling       0.1
+run                     500000
+
+# --- 1.6 500 ps NPT, unrestrained -----------------------------------------
+constraintScaling       0.0
+run                     250000

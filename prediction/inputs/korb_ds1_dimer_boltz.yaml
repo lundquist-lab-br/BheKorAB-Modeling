@@ -1,0 +1,56 @@
+# KorB DS1 (N-terminal, self-complementary) homodimer — Boltz-2 input
+# Constraints taken from the DS1 interface of the straddling tetramer+DNA model
+# (as-built Boltz-2 model 022_result_model_345, chains B/C) and verified over
+# 27 frames (t > 10 ns) of straddle rep1 MD: see ds1_core_pairs_distances.csv.
+# Without constraints, isolated KorB 1-47 folds to the DS2 interface in 5/5 samples,
+# so the constraints are what select DS1.
+# max_distance 8.0 A is ~2 A above the measured mean CB-CB for every pair listed.
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+constraints:
+  - contact:
+      token1: [A, 3]   # L3
+      token2: [B, 20]   # R20
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 20]   # R20
+      token2: [B, 3]   # L3
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 6]   # L6
+      token2: [B, 17]   # L17
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 17]   # L17
+      token2: [B, 6]   # L6
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 9]   # M9
+      token2: [B, 13]   # I13
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 13]   # I13
+      token2: [B, 9]   # M9
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 10]   # R10
+      token2: [B, 14]   # D14
+      max_distance: 8.0
+      force: false
+  - contact:
+      token1: [A, 14]   # D14
+      token2: [B, 10]   # R10
+      max_distance: 8.0
+      force: false

@@ -1,0 +1,7 @@
+replica,DS1 B-C,DS2 A-B,DS2 C-D
+cis rep1,0.82,0.42,0.8
+cis rep2,0.84,0.64,0.67
+cis rep3,0.84,0.58,0.68
+straddle rep1,0.83,0.84,0.71
+straddle rep2,0.87,0.88,0.7
+straddle rep3,0.89,0.63,0.91

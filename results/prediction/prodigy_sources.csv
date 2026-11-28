@@ -1,0 +1,4 @@
+interface,dataset,model,a,b,n,n_linker,n_dbd,pairs,source
+wedge,KorAx2_KorBx2_DNA_Seubert-40bp-pdb-files,182,A,C,1175,547.0,72.0,3.0,KorAx2_KorBx2_DNA_Seubert-40bp-pdb-files/result_model_182_KorAx2_KorBx2_DNA_Seubert-40bp.pdb
+DS1,KorAx2_KorBx4_DNA_Seubert-40bp-pdb-files,179,C,E,880,,,,KorAx2_KorBx4_DNA_Seubert-40bp-pdb-files/result_model_179_KorAx2_KorBx4_DNA_Seubert-40bp.pdb
+DS2,KorAx2_KorBx4_DNA_Seubert-40bp-pdb-files,149,E,F,808,,,,KorAx2_KorBx4_DNA_Seubert-40bp-pdb-files/result_model_149_KorAx2_KorBx4_DNA_Seubert-40bp.pdb

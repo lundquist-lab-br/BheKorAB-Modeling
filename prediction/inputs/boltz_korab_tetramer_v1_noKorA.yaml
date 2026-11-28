@@ -1,0 +1,101 @@
+# KorB4 + KorA4 on 80 bp of real B. henselae trw island DNA
+# BX897699.1:1812117-1812196, centred on the duplicated operator ATCAAAATTGAAATAATGAT
+# variant v1_noKorA: no restraints involving KorA: KorB DS1/DS2 only, KorA free to dock anywhere
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: F
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: G
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: H
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: I
+      sequence: TAAATACAATCACAGGCTACATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGTTAGATTGGTTTGAAAAGTTG
+  - dna:
+      id: J
+      sequence: CAACTTTTCAAACCAATCTAACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATGTAGCCTGTGATTGTATTTA
+constraints:
+  - contact:
+      token1: [A, 17]
+      token2: [B, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 6]
+      token2: [B, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 13]
+      token2: [B, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 10]
+      token2: [B, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 17]
+      token2: [D, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 6]
+      token2: [D, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 13]
+      token2: [D, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 10]
+      token2: [D, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 32]
+      token2: [C, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 39]
+      token2: [C, 28]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 28]
+      token2: [C, 39]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 35]
+      token2: [C, 32]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [B, 32]
+      token2: [C, 35]
+      max_distance: 5.0
+      force: true

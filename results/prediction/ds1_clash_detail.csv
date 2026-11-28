@@ -1,0 +1,13 @@
+system,dist,kora,kora_part,dna,dna_part
+DS1_on_DNA,0.45,C ARG27 NH2,side chain,E DA10 OP2,backbone
+DS1_on_DNA,1.17,D ARG27 NH2,side chain,F DT9 OP2,backbone
+DS1_on_DNA,1.56,C ARG27 CZ,side chain,E DA10 OP2,backbone
+DS1_on_DNA,1.79,D ARG27 CZ,side chain,F DT9 OP2,backbone
+DS1_on_DNA,2.08,D ARG27 NE,side chain,F DT9 OP2,backbone
+DS1_on_DNA,2.16,C ALA59 N,backbone,E DT9 OP1,backbone
+DS1_on_DNA,2.3,C ARG27 NE,side chain,E DA10 OP2,backbone
+DS1_on_DNA,2.43,D ALA59 N,backbone,F DT8 OP1,backbone
+DS2_arriving,0.96,D ARG27 NH2,side chain,F DT9 OP2,backbone
+DS2_arriving,1.35,C ARG27 NH2,side chain,E DA10 OP2,backbone
+DS2_arriving,2.18,D ARG27 CZ,side chain,F DT9 OP2,backbone
+DS2_arriving,2.33,C ARG27 CZ,side chain,E DA10 OP2,backbone

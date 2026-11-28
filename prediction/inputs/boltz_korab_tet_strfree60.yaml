@@ -1,0 +1,73 @@
+# Straddle KorB4+KorA4 tetramer on 60 bp, TERMINAL cleft restraints removed
+# BX897699.1:1812127-1812186, 20 bp box + 20 bp genomic flank each side
+# 7 restraints, max_distance 6.0; DS2 I43-L46 enforced
+# cleft restraints kept only on the interior positions (F->C, G->B);
+# KorA protomers E and H are unrestrained to the rod
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: F
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: G
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: H
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: I
+      sequence: CACAGGCTACATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGTTAGATTGGTT
+  - dna:
+      id: J
+      sequence: AACCAATCTAACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATGTAGCCTGTG
+constraints:
+  - contact:
+      token1: [A, 17]
+      token2: [B, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 17]
+      token2: [D, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [B, 43]
+      token2: [C, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [F, 46]
+      token2: [C, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 46]
+      token2: [B, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 69]
+      token2: [F, 81]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 69]
+      token2: [H, 81]
+      max_distance: 6.0
+      force: true

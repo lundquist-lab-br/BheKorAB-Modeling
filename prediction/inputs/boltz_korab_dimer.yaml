@@ -1,0 +1,82 @@
+# KorA2-KorB2 on one 20-bp kor box: single DS1 interface, KorA dimer in that cleft
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: D
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: E
+      sequence: ATTAAAATTATAATAATGAT
+  - dna:
+      id: F
+      sequence: ATCATTATTATAATTTTAAT
+constraints:
+  - contact:
+      token1: [A, 17]
+      token2: [B, 6]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 6]
+      token2: [B, 17]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 13]
+      token2: [B, 10]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [A, 10]
+      token2: [B, 13]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 46]
+      token2: [A, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 46]
+      token2: [B, 59]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 39]
+      token2: [A, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 39]
+      token2: [B, 54]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 6]
+      token2: [A, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [D, 6]
+      token2: [B, 60]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 69]
+      token2: [D, 81]
+      max_distance: 5.0
+      force: true
+  - contact:
+      token1: [C, 81]
+      token2: [D, 69]
+      max_distance: 5.0
+      force: true
