@@ -32,6 +32,13 @@ and G, one `.vmd` and its pre-rotated `.pdb` per panel. Loading a state gives th
 exact camera and representations of the published panel, which is how to adjust
 one without rebuilding the composition geometry.
 
+Every image in `final/` is byte-identical to the copy embedded in the manuscript
+figure document (`KorB_modelling_figures.docx`, version 15 of 28 November 2026),
+which is the test of currency applied here: a standalone render can be later than
+the document and still not be the figure the paper carries. One is, Figure C,
+where a render made at 19:39 on 28 November differs from the document's copy
+across the contact-map panels; the document's copy is the one kept.
+
 Scripts keep the names they were developed under; the table above is the
 authoritative mapping. Figures G and H use the six final replicas, three per
 condition, without periodic-image marks. Earlier generators that produce the
