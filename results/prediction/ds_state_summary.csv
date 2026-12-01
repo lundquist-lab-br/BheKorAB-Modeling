@@ -1,0 +1,15 @@
+ensemble,tier,n,DS1,DS2,pct_DS1
+unrestrained 40 bp (n=500),all models,500,238,214,52.7
+unrestrained 40 bp (n=500),interface formed,452,238,214,52.7
+unrestrained 40 bp (n=500),both hooks inserted,242,177,65,73.1
+unrestrained 40 bp (n=500),both hooks clean,206,165,41,80.1
+unrestrained 40 bp (n=500),hooks clean + KorA engaged,204,165,39,80.9
+unrestrained 40 bp (n=500),hooks clean + KorA + no hook clash,26,23,3,88.5
+unrestrained 40 bp (n=500),top 50 by ipTM,50,44,3,93.6
+trw40 restrained (n=195),all models,195,188,0,100.0
+trw40 restrained (n=195),interface formed,188,188,0,100.0
+trw40 restrained (n=195),both hooks inserted,179,179,0,100.0
+trw40 restrained (n=195),both hooks clean,179,179,0,100.0
+trw40 restrained (n=195),hooks clean + KorA engaged,179,179,0,100.0
+trw40 restrained (n=195),hooks clean + KorA + no hook clash,179,179,0,100.0
+trw40 restrained (n=195),top 50 by ipTM,50,45,0,100.0

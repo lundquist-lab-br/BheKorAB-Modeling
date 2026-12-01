@@ -1,0 +1,6 @@
+rank,file,arm,model,hooks_inserted,hooks_clean,hook_major_per_chain,hook_clashes_2p2,other_clashes_2p0,kora_dimers_engaged,dimer_major,bp_fully_paired,min_far_approach_A,confidence,iptm
+1,rank01_hex_b2_model25_clean5of6_dimers2of2.pdb,hex_b2,25,5,5,"0,0,0,1,0,0",0,0,2,5/3;3/4,True,59.6,0.5893,0.3745
+2,rank02_hex_b1_model67_clean5of6_dimers2of2.pdb,hex_b1,67,5,5,"1,2,0,0,11,0",0,8,2,2/4;3/4,True,61.1,0.5794,0.3229
+3,rank03_hex_b2_model90_clean4of6_dimers2of2.pdb,hex_b2,90,4,4,"0,0,0,0,9,0",0,0,2,6/3;6/5,True,62.1,0.5853,0.3252
+4,rank04_hex_b2_model45_clean4of6_dimers2of2.pdb,hex_b2,45,4,4,"12,0,19,0,0,0",0,10,2,10/5;7/7,True,62.1,0.5842,0.3661
+5,rank05_hex_b2_model88_clean4of6_dimers1of2.pdb,hex_b2,88,4,4,"0,2,1,8,0,0",0,14,1,42/0;0/0,True,47.5,0.5649,0.3064

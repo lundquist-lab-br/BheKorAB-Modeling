@@ -1,0 +1,24 @@
+# 2 KorA + 2 KorB (full length) + 40 bp, NO constraints.
+# Control for the oligomerisation-domain comparison: identical DNA to
+# dbd2_kora2_dna40 (kor box with 10 bp flank each side) so the only
+# difference from that arm is the presence of KorB residues 1-48.
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: D
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: M
+      sequence: ATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGT
+  - dna:
+      id: N
+      sequence: ACACTTTTTTATCATTATTTCAATTTTGATTATAAAATAT

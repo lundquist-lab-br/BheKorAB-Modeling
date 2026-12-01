@@ -1,0 +1,7 @@
+rank,file,arm,model,hooks_inserted,n_korb,hooks_clean,hook_major_per_chain,hook_clashes_2p2,other_clashes_2p0,worst_other_A,kora_dimers_engaged,dimer_major,dna_straight,topology,confidence,iptm
+1,rank01_tet_strfree_model7_clean4of4_dimers2of2.pdb,tet_strfree,7,4,4,4,"0,0,1,0",0,4,1.45,2,7/3;4/9,0.932,DS1-DS2-DS1,0.5999,0.5771
+2,rank02_tet_strfree_model62_clean4of4_dimers2of2.pdb,tet_strfree,62,4,4,4,"0,1,0,0",0,6,1.68,2,11/5;4/7,0.937,DS1-DS2-DS1,0.588,0.5273
+3,rank03_tet_strfree_model31_clean4of4_dimers0of2.pdb,tet_strfree,31,4,4,4,"0,0,1,1",0,3,1.22,0,6/1;2/2,0.931,DS1-DS2-DS1,0.6047,0.5721
+4,rank04_tet_strfree_model37_clean4of4_dimers0of2.pdb,tet_strfree,37,4,4,4,"0,0,0,2",3,4,1.53,0,5/0;3/0,0.934,DS1-DS2-DS1,0.5859,0.4885
+5,rank05_tet_strfree_model42_clean4of4_dimers0of2.pdb,tet_strfree,42,4,4,4,"0,0,0,0",0,4,0.81,0,3/1;0/1,0.945,DS1-DS2-DS1,0.5986,0.5465
+6,rank06_tet_strfree_model81_clean4of4_dimers0of2.pdb,tet_strfree,81,4,4,4,"0,0,1,0",0,8,1.31,0,0/2;1/7,0.943,DS1-DS2-DS1,0.61,0.5677

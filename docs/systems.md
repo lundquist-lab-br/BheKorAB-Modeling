@@ -108,6 +108,45 @@ Each ran 20,000 minimisation steps plus 3.5 ns of graded restraint release, then
 production until the 24 h wall. All four have current restart files and are
 continuable.
 
+## 5. KorA2:KorB2 on the 40 bp *trw* operator
+
+The newest arm, and the first to simulate both proteins together on the operator
+in its native genomic context. Added 30 November 2026; three replicas were
+queued, production is not finished.
+
+| | |
+|---|---|
+| Starting model | Boltz-2 model 50 of `korab_dimer_trw40_195`, a 12-restraint run of 2 KorA + 2 KorB + 40 bp |
+| DNA | `ATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGT`, the *kor* box at positions 11 to 30 with 10 bp of real *trw*-island flank each side |
+| Protonation | KorB His39 and His52 HSD, KorA His69 HSE; no cysteines |
+| Cell | oriented rectangular 164 x 113 x 88 A, solvated 3% oversize, about 155,000 atoms |
+| PME grid | 180 x 120 x 96 |
+| Ionic | 150 mM KCl, 303.15 K |
+| Restraints | extraBonds on the two terminal base pairs only; bp2 to bp39 free |
+| Equilibration | 20,000 min steps, then 2 ns at k = 1.0, 1 ns at 0.5, 1 ns at 0.25, 1 ns at 0.1 |
+| Production | seed 30112033, step count set beyond reach so the 24 h wall clock ends the run; three replicas share one built system and branch at the velocity draw |
+
+Why this model. Of the 179 models of that run passing the project screen, two
+filters were applied before ranking: the KorB oligomerisation helix must not
+start buckled (worst O20-N24 / O21-N25 of the four chains 3.44 A, against the
+3.5 A cut) and the model must have no heavy-atom contact below 2.0 A anywhere.
+Model 50 then had the highest ipTM of what remained, 0.917, with 119 DS1 contacts
+and no DS2 contact, both AT-hooks inserted and clean, and the KorA dimer engaged
+through 16 reading-face major-groove contacts.
+
+The solute is a rod, 128.3 x 68.7 x 43.4 A, pre-rotated onto its principal axes,
+so the cell is sized by the same rule as the tetramer v4 rebuild and leaves 17.9,
+22.1 and 22.3 A of clearance per side. `build/mk_colvars.tcl` prepares a
+flat-bottom 5 degree wall on the DNA long axis, but the inputs that were run do
+not enable it: the tetramer v4 arm had already shown that a 40 bp system holds 4
+to 7 degrees of tilt in a rectangular cell, so the clearance was bought with box
+size rather than with a restraint. `pbcheck.py` still applies to the finished
+trajectories.
+
+Build record: `md/korab-trw40/build/build.tcl`, which also documents the model
+choice. The donor model is `md/korab-trw40/input/`, the psfgen segment PDBs are
+in `input/segments/`.
+
 ## Replica convention
 
 All replicas start from the same equilibration restart with fresh

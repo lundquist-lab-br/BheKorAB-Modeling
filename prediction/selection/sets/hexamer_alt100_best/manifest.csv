@@ -1,0 +1,9 @@
+rank,file,arm,model,hooks_inserted,n_korb,hooks_clean,hook_major_per_chain,hook_clashes_2p2,other_clashes_2p0,worst_other_A,kora_dimers_engaged,dimer_major,dna_straight,topology,confidence,iptm
+1,rank01_hex_b2_model9_clean6of6_dimers2of2.pdb,hex_b2,9,6,6,6,"0,0,0,0,1,0",0,11,0.88,2,9/7;6/9,0.153,DS2-DS1-DS2-DS1-DS2,0.5448,0.3605
+2,rank02_hex_b2_model25_clean5of6_dimers2of2.pdb,hex_b2,25,5,6,5,"0,0,0,1,0,0",0,0,,2,5/3;3/4,0.388,DS2-DS1-DS2-DS1-DS2,0.5893,0.3745
+3,rank03_hex_b2_model33_clean5of6_dimers2of2.pdb,hex_b2,33,5,6,5,"0,17,0,0,0,0",0,19,0.87,2,6/7;20/20,0.133,DS2-DS1-DS2-DS1-DS2,0.5756,0.3394
+4,rank04_hex_b2_model51_clean5of6_dimers1of2.pdb,hex_b2,51,5,6,5,"1,4,0,1,0,0",0,1,1.99,1,3/2;19/13,0.107,DS2-DS1-DS2-DS1-DS2,0.5761,0.344
+5,rank05_hex_b2_model74_clean5of6_dimers1of2.pdb,hex_b2,74,5,6,5,"2,2,0,0,0,0",0,2,1.59,1,6/6;0/1,0.105,DS2-DS1-DS2-DS1-DS2,0.5736,0.3448
+6,rank06_hex_b1_model67_clean5of6_dimers1of2.pdb,hex_b1,67,5,6,5,"1,2,0,0,11,0",0,8,1.62,1,2/4;3/4,0.553,DS2-DS1-DS2-DS1-DS2,0.5794,0.3229
+7,rank07_hex_b2_model32_clean5of6_dimers1of2.pdb,hex_b2,32,5,6,5,"2,0,0,0,4,0",2,11,1.04,1,3/4;0/3,0.545,DS2-DS1-DS2-DS1-DS2,0.5816,0.3278
+8,rank08_hex_b2_model90_clean4of6_dimers2of2.pdb,hex_b2,90,4,6,4,"0,0,0,0,9,0",0,0,,2,6/3;6/5,0.632,DS2-DS1-DS2-DS1-DS2,0.5853,0.3252

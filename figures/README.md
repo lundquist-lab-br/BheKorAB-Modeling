@@ -15,6 +15,23 @@ generator.
 | G | DS1 dimer bending, six replicas | `panels/figF_v4.py` | `korb_ds1_bend_timeseries.csv`, `ds1_hbond21.npz` |
 | H | Ion occupancy along the DS1 dimer sequence | `panels/figG_v4.py` | `korb_ds1_ion_occupancy.csv`, `korb_ds1_ion_concentration.csv` |
 
+Two further images are in `final/` without being lettered figures of the draft:
+
+| Image | Content | Generator | Main inputs |
+|---|---|---|---|
+| `FigD_main_dna_engagement.png` | the two-panel main-text cut of Figure D: engagement time course over the top-down view | `panels/figD_main.py` | trajectories, plus `figD_panelB.png` |
+| `dna_curvature.png` | radius of curvature over 20 bp, the three MD arms beside the tetramer and hexamer predictions | `panels/fig_dna_curvature.py` | `curv_md.csv`, `curv_md_tetramer.csv`, `curv_models.csv` |
+
+`FigD_main_dna_engagement.png` and `FigD_dna_engagement.png` are both current:
+the first is the shorter main-text composition, the second the fuller version
+with the later top-down panel. Which one the draft carries is a text decision,
+not a figure one.
+
+`figF_panelB/` and `figG_panelB/` hold the VMD states behind panel B of Figures F
+and G, one `.vmd` and its pre-rotated `.pdb` per panel. Loading a state gives the
+exact camera and representations of the published panel, which is how to adjust
+one without rebuilding the composition geometry.
+
 Scripts keep the names they were developed under; the table above is the
 authoritative mapping. Figures G and H use the six final replicas, three per
 condition, without periodic-image marks. Earlier generators that produce the

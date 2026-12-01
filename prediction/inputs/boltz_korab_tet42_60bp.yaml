@@ -1,0 +1,98 @@
+# 4 KorB + 2 KorA (one KorA dimer) + 60 bp, hexamer-v2 restraint scheme.
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: F
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: M
+      sequence: CACAGGCTACATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGTTAGATTGGTT
+  - dna:
+      id: N
+      sequence: AACCAATCTAACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATGTAGCCTGTG
+constraints:
+  - contact:
+      token1: [A, 43]
+      token2: [B, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [B, 17]
+      token2: [C, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 43]
+      token2: [D, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 46]
+      token2: [A, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [F, 46]
+      token2: [D, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 69]
+      token2: [F, 81]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [A, 60]
+      token2: [E, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [A, 54]
+      token2: [E, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 60]
+      token2: [F, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 54]
+      token2: [F, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 9]
+      token2: [A, 47]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [F, 9]
+      token2: [D, 47]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [M, 1]
+      token2: [N, 60]
+      max_distance: 4.0
+      force: true
+  - contact:
+      token1: [M, 60]
+      token2: [N, 1]
+      max_distance: 4.0
+      force: true

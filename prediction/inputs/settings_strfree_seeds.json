@@ -1,0 +1,15 @@
+{
+ "inputFormat": "yaml",
+ "yamlFile": "# Straddle KorB4+KorA4 tetramer on 60 bp, TERMINAL cleft restraints removed\n# BX897699.1:1812127-1812186, 20 bp box + 20 bp genomic flank each side\n# 7 restraints, max_distance 6.0; DS2 I43-L46 enforced\n# cleft restraints kept only on the interior positions (F->C, G->B);\n# KorA protomers E and H are unrestrained to the rod\nversion: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT\n  - protein:\n      id: B\n      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT\n  - protein:\n      id: C\n      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT\n  - protein:\n      id: D\n      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT\n  - protein:\n      id: E\n      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS\n  - protein:\n      id: F\n      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS\n  - protein:\n      id: G\n      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS\n  - protein:\n      id: H\n      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS\n  - dna:\n      id: I\n      sequence: CACAGGCTACATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGTTAGATTGGTT\n  - dna:\n      id: J\n      sequence: AACCAATCTAACACTTTTTTATCATTATTTCAATTTTGATTATAAAATATGTAGCCTGTG\nconstraints:\n  - contact:\n      token1: [A, 17]\n      token2: [B, 6]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [C, 17]\n      token2: [D, 6]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [B, 43]\n      token2: [C, 46]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [F, 46]\n      token2: [C, 59]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [G, 46]\n      token2: [B, 59]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [E, 69]\n      token2: [F, 81]\n      max_distance: 6.0\n      force: true\n  - contact:\n      token1: [G, 69]\n      token2: [H, 81]\n      max_distance: 6.0\n      force: true\n",
+ "numSamples": 5,
+ "numRecycles": 5,
+ "stepScale": 1.5,
+ "outputType": "pdb",
+ "version": "2.2.1",
+ "useMSA": true,
+ "usePotentials": true,
+ "runIpsae": true,
+ "msaDatabase": "uniref",
+ "chooseBest": true,
+ "numSeeds": 20
+}

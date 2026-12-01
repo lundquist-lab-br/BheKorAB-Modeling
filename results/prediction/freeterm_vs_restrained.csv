@@ -1,0 +1,8 @@
+metric,cis (n=155),straddle restrained (n=163),free terminals (n=89),p (straddle vs free)
+AT-hooks engaged (mean),1.69,2.56,2.98,1.4e-05
+DNA straightness,0.934,0.931,0.933,0.899
+confidence,0.5941,0.6106,0.5963,1.67e-09
+terminal positions engaged (0-2),1.99,1.99,1.39,2.8e-21
+interior positions engaged (0-2),1.96,1.98,2.00,0.139
+hard clashes,0.8,1.4,1.6,0.629
+KorA major-groove contacts,nan,nan,14.2,nan

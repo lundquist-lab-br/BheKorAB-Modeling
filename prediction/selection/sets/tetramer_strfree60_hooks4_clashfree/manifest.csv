@@ -1,0 +1,10 @@
+rank,file,model,hooks45,hard_clash,rod_valid,topology,term_engaged,int_engaged,pairing,dna_straight,kora_major,confidence,iptm,plddt
+1,rank01_strfree_model6_hooks4_clash0_term2.pdb,6,4,0,1,DS1-DS2-DS1,2,2,"straddle,straddle",0.944,26,0.6057,0.5727,58.9
+2,rank02_strfree_model77_hooks4_clash0_term2.pdb,77,4,0,1,DS1-DS2-DS1,2,2,"straddle,straddle",0.936,19,0.5967,0.5816,57.5
+3,rank03_strfree_model31_hooks4_clash0_term2.pdb,31,4,0,1,DS1-DS2-DS1,2,2,"straddle,straddle",0.931,11,0.6047,0.5721,58.8
+4,rank04_strfree_model28_hooks4_clash0_term2.pdb,28,4,0,1,DS1-DS2-DS1,2,2,"straddle,straddle",0.929,18,0.5926,0.5633,57.4
+5,rank05_strfree_model30_hooks4_clash0_term2.pdb,30,4,0,1,DS1-DS2-DS1,2,2,"straddle,straddle",0.928,16,0.6052,0.5959,58.3
+6,rank06_strfree_model4_hooks4_clash0_term1.pdb,4,4,0,1,DS1-DS2-DS1,1,2,"straddle,straddle",0.947,21,0.5935,0.5033,59.2
+7,rank07_strfree_model80_hooks4_clash0_term1.pdb,80,4,0,1,DS1-DS2-DS1,1,2,"n/a,straddle",0.925,18,0.6141,0.6421,58.1
+8,rank08_strfree_model19_hooks4_clash0_term0.pdb,19,4,0,1,DS1-DS2-DS1,0,2,"n/a,straddle",0.964,21,0.5755,0.4981,56.8
+9,rank09_strfree_model32_hooks4_clash0_term0.pdb,32,4,0,1,DS1-DS2-DS1,0,2,"straddle,cis",0.919,26,0.5931,0.5326,58.2

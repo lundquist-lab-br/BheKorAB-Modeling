@@ -1,0 +1,8 @@
+route,spec,ns_total,gpu_AU,cpu_AU,gpu_node_days,pct_of_GPU_left,pct_of_CPU_left
+US / REUS PMF — scoping,26 windows @1.0 A x (2 eq + 20 ns),572,4118,31378,3.6,53.0,48.0
+US / REUS PMF — publication,51 windows @0.5 A x (2 eq + 30 ns),1632,11750,89527,10.2,150.0,137.0
+US / REUS PMF — converged,"51 windows @0.5 A x (2 eq + 50 ns), 2 directions",2652,19094,145481,16.6,244.0,223.0
+Standard-state restraint legs,6 restraints x 12 lambda x 4 ns (+30% eq),374,2693,20517,2.3,34.0,31.0
+Steered MD + Jarzynski,50 independent 10 ns pulls,500,3600,27429,3.1,46.0,42.0
+"Alchemical FEP, 1 mutation (bound leg)",24 lambda x 5 ns x 3 replicas,360,2254,17280,2.0,29.0,27.0
+"Alchemical FEP, 1 mutation (free leg)",24 lambda x 5 ns x 3 replicas,360,1885,13824,1.6,24.0,21.0

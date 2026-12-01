@@ -1,0 +1,177 @@
+{
+ "inputFormat": "sequence",
+ "proteins": [
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT",
+  "MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS",
+  "MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS",
+  "MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS",
+  "MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS"
+ ],
+ "dnas": [
+  "ATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGAT",
+  "ATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGAT"
+ ],
+ "contactRestraints": [
+  {
+   "chainA": "A",
+   "chainB": "B",
+   "res_idxA": 43,
+   "res_idxB": 46
+  },
+  {
+   "chainA": "B",
+   "chainB": "C",
+   "res_idxA": 17,
+   "res_idxB": 6
+  },
+  {
+   "chainA": "C",
+   "chainB": "D",
+   "res_idxA": 43,
+   "res_idxB": 46
+  },
+  {
+   "chainA": "D",
+   "chainB": "E",
+   "res_idxA": 17,
+   "res_idxB": 6
+  },
+  {
+   "chainA": "E",
+   "chainB": "F",
+   "res_idxA": 43,
+   "res_idxB": 46
+  },
+  {
+   "chainA": "G",
+   "chainB": "A",
+   "res_idxA": 46,
+   "res_idxB": 59
+  },
+  {
+   "chainA": "H",
+   "chainB": "D",
+   "res_idxA": 46,
+   "res_idxB": 59
+  },
+  {
+   "chainA": "I",
+   "chainB": "C",
+   "res_idxA": 46,
+   "res_idxB": 59
+  },
+  {
+   "chainA": "J",
+   "chainB": "F",
+   "res_idxA": 46,
+   "res_idxB": 59
+  },
+  {
+   "chainA": "G",
+   "chainB": "H",
+   "res_idxA": 69,
+   "res_idxB": 81
+  },
+  {
+   "chainA": "I",
+   "chainB": "J",
+   "res_idxA": 69,
+   "res_idxB": 81
+  },
+  {
+   "chainA": "A",
+   "chainB": "G",
+   "res_idxA": 60,
+   "res_idxB": 33
+  },
+  {
+   "chainA": "A",
+   "chainB": "G",
+   "res_idxA": 54,
+   "res_idxB": 37
+  },
+  {
+   "chainA": "D",
+   "chainB": "H",
+   "res_idxA": 60,
+   "res_idxB": 33
+  },
+  {
+   "chainA": "D",
+   "chainB": "H",
+   "res_idxA": 54,
+   "res_idxB": 37
+  },
+  {
+   "chainA": "C",
+   "chainB": "I",
+   "res_idxA": 60,
+   "res_idxB": 33
+  },
+  {
+   "chainA": "C",
+   "chainB": "I",
+   "res_idxA": 54,
+   "res_idxB": 37
+  },
+  {
+   "chainA": "F",
+   "chainB": "J",
+   "res_idxA": 60,
+   "res_idxB": 33
+  },
+  {
+   "chainA": "F",
+   "chainB": "J",
+   "res_idxA": 54,
+   "res_idxB": 37
+  },
+  {
+   "chainA": "G",
+   "chainB": "B",
+   "res_idxA": 9,
+   "res_idxB": 47
+  },
+  {
+   "chainA": "H",
+   "chainB": "C",
+   "res_idxA": 9,
+   "res_idxB": 47
+  },
+  {
+   "chainA": "I",
+   "chainB": "D",
+   "res_idxA": 9,
+   "res_idxB": 47
+  },
+  {
+   "chainA": "J",
+   "chainB": "E",
+   "res_idxA": 9,
+   "res_idxB": 47
+  },
+  {
+   "chainA": "M",
+   "chainB": "N",
+   "res_idxA": 1,
+   "res_idxB": 80
+  },
+  {
+   "chainA": "M",
+   "chainB": "N",
+   "res_idxA": 80,
+   "res_idxB": 1
+  }
+ ],
+ "restraintsMinDistance": 0,
+ "restraintsMaxDistance": 6.0,
+ "useMSA": true,
+ "numRecycles": 5,
+ "numSamples": 5,
+ "runIpsae": true
+}

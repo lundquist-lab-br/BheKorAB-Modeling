@@ -55,6 +55,43 @@ and each is specific to one edit of one version.
   `render.py` regenerates. The rendered panel PNGs are included, so the
   composition step runs without VMD.
 
+## Ranked shortlists and the ensembles behind them
+
+`prediction/selection/sets/` carries, for each selection, the manifest of every
+exported model and the top-ranked structure. The rest of each shortlist, five to
+sixteen further PDB files per set, is not here; the manifest names each one and
+the export script in the same directory regenerates it from the ensemble. The
+sets and their scripts:
+
+| Set | Export script | What it selects |
+|---|---|---|
+| `tetramer_strfree60_hooks4_clashfree` | `export_s20_filtered.py` | first pass, 4.5 A any-atom hooks |
+| `tetramer_strfree60_strict` | `export_s20_strict.py` | guanidinium insertion at 3.5 A, all clashes counted, three tiers |
+| `tetramer_strfree60_hookclean` | `export_tet_final.py` | the ensemble's ceiling of three clean hooks |
+| `tetramer_strfree60_clean4` | not recovered | four clean hooks of four, where the ensemble reaches it; the manifest carries the full metric row for all 6 |
+| `hexamer_alt100_best` | not recovered | hooks and clashes only, before the duplex tests; 8 models |
+| `hexamer_alt100_dnaok` | `export_hex_refilt.py` | the same arm after duplex integrity and fold-back |
+| `hexamer_v2_best`, `tetramer42_best` | `export_dec1_best.py` | the 1 December arms |
+| `dimer_DS1_best` | `prediction/screening/ds_state_tables.py` | top eight strict-DS1 models by ipTM from the restrained and the unrestrained 40 bp run; `trw40_rank02_model50` became the simulated system |
+
+Two of the export cells were not saved and are marked "not recovered" above. The
+manifests they wrote are included and name both the filter and every model, so
+the selection is documented even where the few lines that copied the files are
+not.
+
+The ensembles themselves stay out for the reason given below: the 100-model
+hexamer v2 batches, the 60 bp free-terminal tetramer, the 195-model restrained
+trw40 run and the 500-model unrestrained 40 bp run are a few gigabytes together.
+The per-model screening tables in `results/prediction/` summarise every one of
+them.
+
+## Planning tables
+
+`results/planning/` and `analysis/planning/` hold two cost models, for a DS1/DS2
+PMF and for the truncated-fragment version of the same calculation. They are
+allocation arithmetic rather than results, and they are here because they are the
+reason no free-energy calculation was run.
+
 ## Third-party files
 
 CHARMM36m topology and parameter files are not redistributed. Neither are the

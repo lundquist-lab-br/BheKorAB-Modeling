@@ -1,0 +1,13 @@
+# Truncated-fragment PMF cost model, KorB DS1/DS2 (fragments measured from cis_rep1 tetramer)
+# Remaining Santos Dumont allocation 30 Nov 2026: 7,817.5 GPU AU, 65,173 CPU AU
+# System sizes
+construct,atoms_max,gpu_AU_ns,cpu_AU_ns
+OD 1-48 (both chains),48914,7.2,57.4
+DS1 fragment 1-25,24011,5.3,28.2
+DS2 fragment 22-48,25225,5.4,29.6
+# Sampling scenarios (per interface and both)
+scenario,ns_eq,per_if_gpu_AU,per_if_cpu_AU,both_if_gpu_AU,both_if_cpu_AU,fits_GPU_7817,fits_CPU_65173
+"uniform 51 win x 32 ns, fixed box",1632,8650,46022,17300,92044,False,False
+"uniform, per-window boxes (-17%)",1355,7180,38200,14360,76400,False,False
+"tapered 30 win (0.5/1.0/1.5 A), fixed",778,4123,21940,8246,43880,False,True
+tapered + per-window boxes,587,3113,16566,6226,33132,True,True

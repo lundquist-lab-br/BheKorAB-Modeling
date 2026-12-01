@@ -1,0 +1,6 @@
+arm,n_models,atom_contacts,res_pairs,olig_contacts,iface_plddt,top_pair,top_frac,top5_median,n_pairs_ge50pct
+dbd_1+1_nodna_unrestrained,100,135.0,29.0,0.0,73.9,KorA36-KorB60,1.0,1.0,24
+dbd_2+2_dna40_unrestrained,100,136.5,26.0,0.0,68.0,KorA6-KorB60,0.9,0.89,15
+dbd_2+2_nodna_unrestrained,100,185.0,39.0,0.0,70.2,KorA38-KorB62,1.0,1.0,32
+fulllen_2+2_dna40_unrestrained,466,143.5,24.0,0.0,54.8,KorA39-KorB54,0.429,0.421,0
+fulllen_2+2_trw40_restrained,195,131.0,26.0,3.0,72.9,KorA9-KorB60,1.0,1.0,20

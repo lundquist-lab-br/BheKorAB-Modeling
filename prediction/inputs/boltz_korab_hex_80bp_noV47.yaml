@@ -1,0 +1,145 @@
+# 6 KorB + 4 KorA + 80 bp. v2 restraints MINUS the four KorA I9 - KorB V47 pairs.
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: B
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: C
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: D
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: E
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: F
+      sequence: MNLDELQEMRIQIDAELKKRQAKEKQNARRKILEIANAHGIDIADLVRKERHYRNPNNQWELWNGRGRKPKWIKEWLENGYALEELEVT
+  - protein:
+      id: G
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: H
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: I
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - protein:
+      id: J
+      sequence: MIEQNSVDIAFNQKAAREITVVMRSEREWYFTFVADDPITGKPNEYTLLTQRGKLRTWADPKYLFKFLHERGVTYGKFNLNQDKKNETIQYASSNSS
+  - dna:
+      id: M
+      sequence: ATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGATATATTTTATAATCAAAATTGAAATAATGAT
+  - dna:
+      id: N
+      sequence: ATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGATTATAAAATATATCATTATTTCAATTTTGAT
+constraints:
+  - contact:
+      token1: [A, 43]
+      token2: [B, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [B, 17]
+      token2: [C, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 43]
+      token2: [D, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 17]
+      token2: [E, 6]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [E, 43]
+      token2: [F, 46]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 46]
+      token2: [A, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [H, 46]
+      token2: [D, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [I, 46]
+      token2: [C, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [J, 46]
+      token2: [F, 59]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [G, 69]
+      token2: [H, 81]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [I, 69]
+      token2: [J, 81]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [A, 60]
+      token2: [G, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [A, 54]
+      token2: [G, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 60]
+      token2: [H, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [D, 54]
+      token2: [H, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 60]
+      token2: [I, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [C, 54]
+      token2: [I, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [F, 60]
+      token2: [J, 33]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [F, 54]
+      token2: [J, 37]
+      max_distance: 6.0
+      force: true
+  - contact:
+      token1: [M, 1]
+      token2: [N, 80]
+      max_distance: 4.0
+      force: true
+  - contact:
+      token1: [M, 80]
+      token2: [N, 1]
+      max_distance: 4.0
+      force: true

@@ -27,7 +27,19 @@ python build_straddle.py             # as relaxed60, cleft restraints paired i -
 python build_freeterm.py             # straddle with the terminal cleft restraints dropped
 python build_hexamer_100bp.py        # three native operators with genomic flanks
 python build_hexamer_alt.py          # DS2-DS1-DS2-DS1-DS2 hexamer with two KorA dimers
+python build_hexamer_v2.py           # the alternating hexamer with 12 restraints added
+python build_hex_variants.py         # v2 minus the V47 pairs, and minus them with groove pins
+python build_tet42.py                # the v2 restraint scheme carried onto a 4+2 tetramer
 ```
+
+The later builders take the YAML of the arm they extend as their argument, so a
+variant is always the previous input plus or minus a named restraint set rather
+than a fresh file. `build_hex_variants.py` exists because hexamer v2 changed
+three things at once, duplex length, the KorA-DBD restraints and the KorA
+I9-KorB V47 pairs, and only a variant that changes V47 alone can attribute the
+tighter curvature to it. Seed and sample bookkeeping for the later arms is in
+`settings_strfree_seeds.json`, `settings_hexalt_seeds.json` and
+`settings_hexv2.json`.
 
 Builders that insert genomic DNA read `prediction/inputs/bhe_genome.fa`. The
 operator used throughout is the *trw* island site `BX897699.1:1812137-1812176`,
@@ -58,13 +70,33 @@ per model. The entry points:
 | `kora_pairing.py` | does a KorA dimer sit within one DS1 pair (cis) or span the central DS2 junction (straddle)? |
 | `final_selection.py` | the combined filter: linear rod, both KorA dimers reading the major groove, all four AT-hooks in the minor groove, then graded by clash content |
 | `clash_triage.py` | are the sub-2.0 A contacts peripheral (relaxable by restrained minimisation) or backbone and motif (not) |
+| `hook_geom.py` | the current screen: clashes weighted by region (2.2 A over the hook, 2.0 A elsewhere) and an under-the-backbone test on every hook |
+| `strict_screen.py` | insertion redefined as a guanidinium nitrogen within 3.5 A of a minor-groove acceptor, with every non-bonded pair below 2.0 A counted as a clash |
+| `screen_dec1.py` | one pass over several arms at once, with the rod topology each was built to produce read from its restraint list |
+| `bp_integrity.py` | is the duplex still Watson-Crick paired, pair by pair |
+| `selfapproach.py` | does the duplex fold back on itself while staying fully paired |
+| `hook_spacing.py` | how far apart along the duplex are the hooks of protomers adjacent on the rod |
+| `curv_models.py` | radius of curvature of each model's duplex, comparable with the MD measure |
+| `ds_state.py` | does a KorB pair join through DS1 or DS2, with mixed contacts reported separately |
+| `kab_interface.py`, `kab_compare.py` | the KorA-to-KorB-DBD interface, DBD-only reference against full-length |
+
+Three criteria were tightened during the work, and the later scripts are the
+ones to use. `hook_geom.py` replaces an unweighted clash count, because an
+overlap on the oligomerisation surface does not matter in the way one in the
+AT-hook does. `strict_screen.py` replaces the 4.5 A any-atom insertion test,
+which a backbone atom can satisfy while the arginine points away. And a model
+can pass every hook and clash test with a duplex that has frayed or folded back,
+which is what `bp_integrity.py` and `selfapproach.py` catch; the hexamer
+re-export applies both.
 
 `rod_screen.py` supersedes the topology call in `check_ensemble.py`, which only
 examined consecutive chain IDs and therefore reported ring-closed assemblies as
 canonical rods. Use `rod_screen.py` for any architecture claim.
 
 Selection scripts in `prediction/selection/` stage the chosen models as PDB files
-and write the summary table that justifies the choice. `ds1_donor_screen.py` is
+and write the summary table that justifies the choice. `prediction/selection/sets/` holds the result of each
+selection: the manifest with the full metric row for every exported model, and
+the top-ranked model itself. `ds1_donor_screen.py` is
 the pattern to follow when a model will become an MD system: rank by confidence,
 then check that the chosen model actually places onto the duplex without driving
 backbone into backbone, because the most confident model is not always the best
@@ -139,7 +171,17 @@ export KORAB_DATA=/path/to/KorAB
 cd analysis/trajectory
 python an_tet.py     # tetramer time series: bend angles, H-bonds, interface contacts
 python an_ds1.py     # DS1 dimer time series and ion occupancy
+python curv_md_kora.py        # duplex curvature, KorA dimer replicas
+python curv_md_tetramer.py    # duplex curvature, both tetramer architectures
+python md_arg_engagement.py   # Arg66 and Arg68 distances to groove and phosphate
+python core_pair_persistence.py   # occupancy of the conserved core pairs
 ```
+
+The two curvature scripts import `curv_compare.median_radius` from
+`prediction/screening/`, which is the point of them: prediction and trajectory
+are measured by the same function over the same 20 bp span, so the numbers in
+`results/prediction/curv_models.csv` and `results/md/curv_md*.csv` can be put on
+one axis. `figures/panels/fig_dna_curvature.py` does exactly that.
 
 These two regenerate the inputs that the panel scripts read. Regenerating them
 matters: the saved copies of `pooled21.npz`, `hbond21.npz` and the retention
@@ -156,6 +198,8 @@ python figD_relabel.py    # Figure E, conserved hydrophobic core pairs
 python figW_relabel.py    # Figure F, tetramer helix bending
 python figF_v4.py         # Figure G, DS1 dimer bending
 python figG_v4.py         # Figure H, ion occupancy
+python figD_main.py       # the two-panel main-text version of Figure D
+python fig_dna_curvature.py   # curvature of simulations beside predictions
 ```
 
 Figures A and B are three-stage: geometry, then a VMD/Tachyon render, then a

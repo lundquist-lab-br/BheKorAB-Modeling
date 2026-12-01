@@ -1,0 +1,7 @@
+tier,file,model,hooks_inserted_3p5A,hooks_near_4p5A_old,worst_guanidinium_A,contacts_below_2A,worst_contact_A,kora_dimers_engaged,dimer_major_contacts,terminals_engaged,dna_straight,confidence,iptm
+1,tier1_model80_ins4of4_clash0_dimers1of2.pdb,80,4,4,3.02,0,,1,0/0;11/7,1,0.925,0.6141,0.6421
+2,tier2_model4_ins1of4_clash0_dimers2of2.pdb,4,1,4,5.83,0,,2,6/3;4/8,1,0.947,0.5935,0.5033
+2,tier2_model77_ins1of4_clash0_dimers2of2.pdb,77,1,4,4.68,0,,2,3/3;5/8,2,0.936,0.5967,0.5816
+3,tier3_model24_ins3of4_clash4_dimers2of2.pdb,24,3,3,6.06,4,1.52,2,6/4;3/9,2,0.919,0.593,0.5543
+3,tier3_model62_ins3of4_clash6_dimers2of2.pdb,62,3,4,3.91,6,1.68,2,11/5;4/7,2,0.937,0.588,0.5273
+3,tier3_model93_ins3of4_clash3_dimers2of2.pdb,93,3,4,3.61,3,1.71,2,7/4;5/3,0,0.965,0.5813,0.5074

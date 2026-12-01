@@ -29,11 +29,11 @@ arrangements survives dynamics.
 
 | Directory | Contents |
 |---|---|
-| `prediction/` | Boltz-2 and Chai-1 inputs, the scripts that generate them, ensemble screening and model selection |
+| `prediction/` | Boltz-2 and Chai-1 inputs, the scripts that generate them, ensemble screening, and model selection with the manifest and top model of each selected set under `selection/sets/` |
 | `md/` | CHARMM36m system builds, NAMD inputs, starting structures, cluster job management |
 | `analysis/` | Trajectory analysis that produces the tables in `results/`, plus the VMD inspection toolkit |
 | `figures/` | Generators for manuscript Figures A to H, and the final images |
-| `results/` | Derived tables: the output of the analysis and screening scripts |
+| `results/` | Derived tables: the output of the analysis and screening scripts, plus the two allocation cost models under `planning/` |
 | `docs/` | Systems table, naming and metric conventions, end-to-end reproduction notes, and what was deliberately left out |
 
 Start with [docs/reproduce.md](docs/reproduce.md) to run the chain, or
@@ -41,7 +41,7 @@ Start with [docs/reproduce.md](docs/reproduce.md) to run the chain, or
 
 ## Simulated systems, in brief
 
-Five arms, all CHARMM36m, NAMD 3.0.1, 150 mM KCl unless stated, His39 and His52
+Six arms, all CHARMM36m, NAMD 3.0.1, 150 mM KCl unless stated, His39 and His52
 neutral (HSD), no Mg2+ except where it is the variable under test.
 
 1. **KorB tetramer on 40 bp DNA, same-face** (DNA-binding domains on one face of
@@ -54,6 +54,9 @@ neutral (HSD), no Mg2+ except where it is the variable under test.
 4. **KorA dimer on the 20 bp *kor* box**, 3 replicas of 150 ns.
 5. **KorA2:KorB2 quad**, a 2x2 design crossing the KorB-KorB join (DS1 or DS2)
    with the presence of the duplex.
+6. **KorA2:KorB2 on the 40 bp *trw* operator**, both proteins together on the
+   operator in its native genomic context, three replicas queued 30 November
+   2026 and still running.
 
 ## Software
 

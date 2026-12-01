@@ -1,0 +1,130 @@
+# =========================================================================
+# Restrained KorA2:KorB2 on the 40 bp trw operator  -  stage 1: minimisation + graded restraint release, replica 3
+#
+# Solute: Boltz-2 model 50 of korab_dimer_trw40_195 (2 KorA + 2 KorB + 40 bp,
+#   12 force restraints).  Selected from the 179 models of that run passing
+#   the project screen by two filters then a rank: the KorB oligomerisation
+#   helix must not start buckled (worst O20-N24 / O21-N25 of the four is
+#   3.44 A, against the 3.5 A cut) and the model must have zero heavy-atom
+#   contacts below 2.0 A anywhere.  Ranked on ipTM among what remained:
+#   0.917, the highest in the run.  DS1 contacts 119, DS2 0; both AT-hooks
+#   inserted and clean; KorA dimer engaged with 16 reading-face major-groove
+#   contacts.
+#
+#   DNA ATATTTTATAATCAAAATTGAAATAATGATAAAAAAGTGT, the native trw-island
+#   context with the kor box at 11-30 and 10 bp of real flank each side.
+#   Protonation: KorB His39/His52 -> HSD, KorA His69 -> HSE; no cysteines.
+#
+#   ORIENTED cell 164 x 113 x 88 A, 150 mM KCl, 303.15 K.  The solute is a
+#   rod (128.3 x 68.7 x 43.4 A) pre-rotated onto its principal axes, so the
+#   cell is sized by the SAME rule as the KorB tetramer v4 rebuild: 17.9 /
+#   22.1 / 22.3 A of clearance per side against v4's 15 to 24 A, at a
+#   comparable ~155,000 atoms (v4 cis 160,107, straddle 146,625).
+#   NO orientational restraint of any kind, matching the tetramer v4 inputs.
+#   That arm is this project's evidence that a 40 bp DNA system runs free in
+#   a rectangular cell: its replicas held 4 to 7 deg of tilt and cleared
+#   every frame at 12 A, and its v3 analysis found image approach correlated
+#   only moderately with tilt (Spearman -0.52), so the fix is box size, not
+#   a wall.  This cell is in fact more tilt-tolerant than the one it copies,
+#   11.5 A of clearance at 10 deg against 2.7 A for v4 cis.  pbcheck.py
+#   should still be run on the finished trajectories, as for every system.
+#   extraBonds restrain the two TERMINAL base pairs only (terminal_bp.txt);
+#   bp2..bp39 are free.
+#
+#   The three replicas share one built system, ions included, and differ
+#   only in their initial velocity seed, so they branch at the velocity
+#   draw of this equilibration rather than at ion placement.
+# =========================================================================
+
+structure               ../korab_trw40.psf
+coordinates             ../korab_trw40.pdb
+temperature             303.15
+seed                    30112023
+
+cellBasisVector1      164.000   0.000   0.000
+cellBasisVector2        0.000 113.000   0.000
+cellBasisVector3        0.000   0.000  88.000
+cellOrigin              0.000   0.000   0.000
+
+outputName              korab_trw40_eq
+restartfreq             5000
+dcdfreq                 5000
+xstFreq                 5000
+outputEnergies          1000
+outputPressure          1000
+
+set temp                303.15
+
+paraTypeCharmm          on
+parameters              ../../toppar/par_all36m_prot.prm
+parameters              ../../toppar/par_all36_na.prm
+parameters              ../../toppar/par_water_ions_namd.prm
+
+exclude                 scaled1-4
+1-4scaling              1.0
+cutoff                  12.0
+switching               on
+switchdist              10.0
+pairlistdist            14.0
+
+PME                     on
+PMEGridSizeX            180
+PMEGridSizeY            120
+PMEGridSizeZ             96
+wrapAll                 on
+
+GPUresident             on
+timestep                2.0
+rigidBonds              all
+nonbondedFreq           1
+fullElectFrequency      2
+stepspercycle           20
+
+langevin                on
+langevinTemp            $temp
+langevinDamping         1.0
+
+useGroupPressure        yes
+useFlexibleCell         no
+useConstantArea         no
+langevinPiston          on
+langevinPistonTarget    1.01325
+langevinPistonPeriod    200.0
+langevinPistonDecay     100.0
+langevinPistonTemp      $temp
+
+extraBonds              on
+extraBondsFile          ../terminal_bp.txt
+
+
+constraints             on
+conskcol                B
+margin                  3.0
+consref                 ../restraints_graded.ref
+conskfile               ../restraints_graded.ref
+
+# --- 1.1 minimisation at full restraint -----------------------------------
+constraintScaling       1.0
+minimize                20000
+
+# The ladder is the TETRAMER protocol: 20,000 steps of minimisation, 2.0 ns
+# fully restrained, then three 1.0 ns stages at decreasing strength, 5.0 ns
+# in total at a 2.0 fs timestep.  The 2.0 ns stage is what the tetramer
+# Methods justifies on counterion relaxation, N(t) = 42.7 - 22.2 exp(-t/0.28
+# ns), which reaches 99% of plateau at 1.31 ns.  Equilibration ends while
+# still weakly restrained; production releases the restraints.
+
+# --- 1.2 2.0 ns NPT, k = 1.0 ----------------------------------------------
+run                     1000000
+
+# --- 1.3 1.0 ns NPT, k = 0.5 ----------------------------------------------
+constraintScaling       0.5
+run                     500000
+
+# --- 1.4 1.0 ns NPT, k = 0.25 ---------------------------------------------
+constraintScaling       0.25
+run                     500000
+
+# --- 1.5 1.0 ns NPT, k = 0.1 ----------------------------------------------
+constraintScaling       0.1
+run                     500000
